@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tarjeta de Juan José</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f2f2f2;
+        display: flex;
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .card {
+        background: #ffffff;
+        width: 600px;
+        border-radius: 18px;
+        box-shadow: 0px 4px 20px rgba(64, 2, 134, 0.15);
+        overflow: hidden;
+        display: flex;
+        flex-direction: row; /* Mantiene horizontal */
+    }
+
+    /* Imagen lateral DERECHA */
+    .side-image {
+        width: 300px;
+        background-size: cover;
+        background-position: center;
+        background-image: url('./imagenes/original.png'); /* tu imagen */
+    }
+
+    .card-content {
+        padding: 20px;
+        flex: 1;
+    }
+
+    h1 {
+        margin: 0;
+        font-size: 35px;
+        color: #310794;
+        font-weight: bold;
+    }
+    .card .nombre {
+        margin: 0 0 0.15rem 0;
+        line-height:  1.05;
+        font-weight: 700;
+    }
+
+    .card .subtitulo {
+        margin: 0;
+        margin-top: 0.2rem;
+        color: #0704a3;
+        font-size: 14px;
+        line-height: 1.2;
+    }
+
+    h4 {
+        margin-top: 5px;
+        color: #555;
+        font-size: 14px;
+    }
+
+    .section-title {
+        margin-top: 25px;
+        font-weight: bold;
+        font-size: 16px;
+        color: #0704a3;
+    }
+
+    .bank {
+        padding: 10px;
+        background: #e9baba;
+        border-radius: 10px;
+        margin-top: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .bank:hover {
+        background: #d0d0d0;
+    }
+
+    .info {
+        margin-top: 8px;
+        font-size: 14px;
+        color: #0704a3;
+        display: none;
+    }
+
+    .contacto {
+        margin-top: 15px;
+        font-size: 14px;
+        color: #0704a3;
+    }
+</style>
+</head>
+
+<body>
+<div class="card">
+    
+
+    <!-- Contenido (ahora va primero) -->
+    <div class="card-content">
+        <h1 class="nombre">Juan José <br><span class="profesion">Electricista</span></h1>
+        <p class="subtitulo">Estamos a tu servicio</p>
+
+        <div class="section-title">Para Transferencias</div>
+
+        <!-- Banco 1 -->
+        <div class="bank" onclick="mostrar('banreservas')">Banreservas</div>
+        <div class="info" id="banreservas">
+            Cuenta: <b>9606576798</b><br>
+            Cédula: <b>031-0466633-8</b>
+        </div>
+
+        <!-- Banco 2 -->
+        <div class="bank" onclick="mostrar('bhd')">BHD</div>
+        <div class="info" id="bhd">
+            Cuenta: <b>38305310019</b><br>
+            Cédula: <b>031-0466633-8</b>
+        </div>
+
+        <!-- Banco 3 -->
+        <div class="bank" onclick="mostrar('santacruz')">Santa Cruz</div>
+        <div class="info" id="santacruz">
+            Cuenta: <b>11005000209846</b><br>
+            Cédula: <b>031-0466633-8</b>
+        </div>
+
+        <div class="contacto">
+            📞 Contacto: <b>829-847-5514</b>
+        </div>
+    </div>
+
+    <!-- Imagen lateral (AHORA A LA DERECHA) -->
+    <div class="side-image"></div>
+
+</div>
+
+<script>
+function mostrar(id) {
+    const secciones = document.querySelectorAll('.info');
+    secciones.forEach(s => s.style.display = "none");
+    document.getElementById(id).style.display = "block";
+}
+</script>
+
+</body>
+</html>
